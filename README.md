@@ -39,8 +39,8 @@ Raw `.parquet` files and compressed archives are excluded from version control v
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url>
-   cd <your-repo-name>
+   git clone https://github.com/Shrishti1803/ev-soh-degradation-modeling.git
+   cd ev-soh-degradation-modelling
    ```
 
 2. **Install dependencies:**
