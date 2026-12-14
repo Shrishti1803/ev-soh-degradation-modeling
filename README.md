@@ -8,28 +8,12 @@ Exploratory data auditing, longitudinal profiling, and preprocessing pipeline fo
 
 ```text
 .
-├── 01_inspect.ipynb    # Capacity test profiling, schema audit, and sequential test_number validation across all 9 vehicles
-├── 02_inspect.ipynb    # Inspection of field telemetry, charging logs, and trip datasets
-├── .gitignore          # Excludes large raw/processed data files (.parquet, .csv, .zip)
-└── README.md           # Project overview, dataset structure, and local setup instructions
+├── 01_inspect.ipynb                                      # Capacity test profiling, schema audit, and sequential test_number validation across all 9 vehicles
+├── 02_inspect.ipynb                                      # Inspection of field telemetry, charging logs, and trip datasets
+├── Preliminary Data Inspection Report EV Battery...pdf   # Dataset overview, schema breakdown, and preliminary audit findings
+├── .gitignore                                            # Excludes large raw/processed data files (.parquet, .csv, .zip)
+└── README.md                                             # Project overview and local setup instructions
 ```
-
----
-
-## Dataset Overview
-
-The underlying dataset consists of **41 `.parquet` files** covering **9 electric vehicles** (`Smart-1` through `Smart-6`, `iMiEV-1`, `iOn-1`, and `iOn-2`) across four operational categories:
-
-| Category | File Count | Description |
-| :--- | :---: | :--- |
-| `capacity_tests` | 9 | Periodic battery capacity test campaigns conducted over each vehicle's lifetime |
-| `trips` | 12 | Real-world driving telemetry logs |
-| `charging` | 9 | Charging session records and electrical telemetry |
-| `vehicle_or_other` | 11 | Auxiliary vehicle and operational logs |
-
-### Key Data Audit Findings (`01_inspect.ipynb`)
-* **Sequential Capacity Testing (`test_number`):** Verified across all 9 capacity test files that `test_number` (`1.0`, `2.0`, `3.0`, `4.0`) indexes **sequential capacity tests conducted on the same vehicle over time**, progressing monotonically with both `time_num` (MATLAB serial date) and `Odometer` (~56 km to ~27,392 km).
-* **Environmental & Directional Coverage:** Individual test campaigns vary in ambient temperature (`Temp_Ambient`) and `test_direction` coverage—most runs log both charge/discharge directions (`[-1.0, 1.0]`), while select early or partial runs record a single direction (`[1.0]` or `[-1.0]`).
 
 ---
 
@@ -40,7 +24,7 @@ Raw `.parquet` files and compressed archives are excluded from version control v
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/Shrishti1803/ev-soh-degradation-modeling.git
-   cd ev-soh-degradation-modelling
+   cd ev-soh-degradation-modeling
    ```
 
 2. **Install dependencies:**
@@ -53,5 +37,5 @@ Raw `.parquet` files and compressed archives are excluded from version control v
 
 ---
 
-## Authors & Collaboration
-* Undergraduate research collaboration examining continuous, temperature-aware EV battery degradation trajectories from real-world fleet telemetry.
+## Author & Research Context
+* **Shrishti** ([@Shrishti1803](https://github.com/Shrishti1803)) — Undergraduate research project conducted under faculty mentorship, examining continuous, temperature-aware EV battery degradation trajectories from real-world fleet telemetry.
